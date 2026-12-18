@@ -515,7 +515,6 @@
         jokeEl.innerHTML = joke.text;
       }
 
-      $('#jokeCounter').textContent = `${String(jokeIndex + 1).padStart(2, '0')} — ${String(jokes.length).padStart(2, '0')}`;
       $('#jokeProgress').style.width = `${(jokeIndex + 1) / jokes.length * 100}%`;
 
       const imgWrap = $('#jokeImageWrap');

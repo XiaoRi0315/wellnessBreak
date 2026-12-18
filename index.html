@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00205C">
+  <meta name="description" content="疫起放鬆：用音樂、短片與小遊戲，輕鬆照顧健康與心情。">
+  <title>疫起放鬆</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="index.html" aria-label="疫起放鬆首頁">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>疫起<span class="brand-light">放鬆</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="開啟導覽選單"><span></span><span></span></button>
+      <nav id="mainNav" class="main-nav" aria-label="主要導覽">
+        <a href="music.html">音樂補給站</a>
+        <a href="video.html">短片放映室</a>
+        <a href="games.html">防疫任務遊戲</a>
+        <a href="laugh.html">今日笑一笑</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="page active" aria-labelledby="homeTitle">
+      <div class="home-hero">
+        <div class="hero-copy">
+          <h1 id="homeTitle">流行病好可怕！<br><em>防疫最重要的是冷靜</em></h1>
+          <p class="hero-intro">防疫知識、好聽的音樂、有趣的小遊戲。<br>每天花一點時間了解學習與放鬆心情。</p>
+        </div>
+        <div class="hero-visual">
+          <!-- 請將主圖放入 images/ 資料夾，並把檔名改成你的圖片檔名 -->
+          <img src="images/hero.jpeg" alt="疫起放鬆主視覺">
+          <span class="hero-orbit orbit-one" aria-hidden="true"></span>
+          <span class="hero-orbit orbit-two" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <section class="explore-section section-rule" aria-labelledby="exploreTitle">
+        <div class="section-heading">
+          <h2 id="exploreTitle">想做什麼？從這裡開始。</h2>
+        </div>
+        <div class="feature-grid">
+          <a class="feature feature-music" href="music.html">
+            <div class="feature-top">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 18c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Zm12-2c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2Z"/></svg></span>
+            </div>
+            <h3>音樂補給站</h3>
+            <p>聽聽音樂放鬆一下 ( ～'ω')～</p>
+            <span class="feature-link">挑一首歌 <b>↗</b></span>
+          </a>
+          <a class="feature feature-video" href="video.html">
+            <div class="feature-top">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg></span>
+            </div>
+            <h3>短片放映室</h3>
+            <p>用幾分鐘看懂健康知識 d(`･∀･)b</p>
+            <span class="feature-link">選部短片 <b>↗</b></span>
+          </a>
+          <a class="feature feature-game" href="games.html">
+            <div class="feature-top">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 10h12a4 4 0 0 1 3.8 5.2l-.5 1.7a2 2 0 0 1-3.2 1l-2.1-1.7H8l-2.1 1.7a2 2 0 0 1-3.2-1l-.5-1.7A4 4 0 0 1 6 10Z"/><path d="M8 13v4m-2-2h4m6-1h.01M18 16h.01"/></svg></span>
+            </div>
+            <h3>防疫任務遊戲</h3>
+            <p>透過遊戲熟悉傳染病相關知識 d(d＇∀＇)</p>
+            <span class="feature-link">開始任務 <b>↗</b></span>
+          </a>
+          <a class="feature feature-laugh" href="laugh.html">
+            <div class="feature-top">
+              <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></span>
+            </div>
+            <h3>今日笑一笑</h3>
+            <p>看一點幹話笑一下 (｡A｡)</p>
+            <span class="feature-link">看個笑話 <b>↗</b></span>
+          </a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-bottom"><span>© 2026 疫起放鬆 All Rights Reserved.</span></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00205C">
+  <title>今日笑一笑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="index.html" aria-label="疫起放鬆首頁">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>疫起<span class="brand-light">放鬆</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="開啟導覽選單"><span></span><span></span></button>
+      <nav id="mainNav" class="main-nav" aria-label="主要導覽">
+        <a href="music.html">音樂補給站</a>
+        <a href="video.html">短片放映室</a>
+        <a href="games.html">防疫任務遊戲</a>
+        <a href="laugh.html" aria-current="page">今日笑一笑</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="page active" aria-labelledby="laughTitle">
+      <div class="page-intro">
+        <p class="eyebrow">SMILE / A LIGHT MOMENT</p><h1 id="laughTitle">今日笑一笑</h1>
+        <p>看一點幹話笑一下 (｡A｡)</p>
+      </div>
+      <div class="laugh-layout">
+        <div class="laugh-aside">
+          <div class="joke-image-wrap" id="jokeImageWrap">
+            <img id="jokeImage" src="" alt="今日笑一笑梗圖">
+          </div>
+          <span class="laugh-counter" id="jokeCounter">01 — 06</span>
+        </div>
+        <div class="joke-area">
+          <blockquote id="jokeText"></blockquote>
+          <div class="joke-controls">
+            <button class="btn btn-outline joke-arrow-btn" id="prevJoke" aria-label="上一則">←</button>
+            <button class="btn btn-primary joke-arrow-btn" id="nextJoke" aria-label="下一則">→</button>
+          </div>
+          <div class="joke-progress"><i id="jokeProgress"></i></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <footer class="site-footer">
+    <div class="shell footer-bottom"><span>© 2026 疫起放鬆 All Rights Reserved.</span></div>
+  </footer>
+  <script src="jokes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

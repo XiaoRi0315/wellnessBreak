@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00205C">
+  <title>音樂補給站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="index.html" aria-label="疫起放鬆首頁">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>疫起<span class="brand-light">放鬆</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="開啟導覽選單"><span></span><span></span></button>
+      <nav id="mainNav" class="main-nav" aria-label="主要導覽">
+        <a href="music.html" aria-current="page">音樂補給站</a>
+        <a href="video.html">短片放映室</a>
+        <a href="games.html">防疫任務遊戲</a>
+        <a href="laugh.html">今日笑一笑</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="page active" aria-labelledby="musicTitle">
+      <div class="page-intro">
+        <p class="eyebrow">LISTEN / TAKE A BREATH</p><h1 id="musicTitle">音樂補給站</h1>
+        <p>聽聽音樂放鬆一下 ( ～'ω')～</p>
+      </div>
+      <div class="music-layout">
+        <div class="player-panel">
+          <div class="player-topline"><span>NOW PLAYING</span></div>
+          <div class="album-art"><img id="albumImage" src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=85" alt="音樂播放封面"></div>
+          <div class="track-meta"><h2 id="trackTitle">載入中...</h2><p id="trackArtist"></p></div>
+          <audio id="audioPlayer" preload="none"></audio>
+          <div class="progress-wrap"><span id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="100" value="0" aria-label="播放進度"><span id="duration">0:00</span></div>
+          <div class="player-controls">
+            <button class="control-btn" id="prevTrack" aria-label="上一首">|◀</button>
+            <button class="play-btn" id="playPause" aria-label="播放">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="7,4 20,12 7,20" fill="currentColor" stroke="none"/></svg>
+            </button>
+            <button class="control-btn" id="nextTrack" aria-label="下一首">▶|</button>
+            <label class="volume-control" for="volume"><span aria-hidden="true">VOL</span><input id="volume" type="range" min="0" max="1" step=".05" value=".7" aria-label="音量"></label>
+          </div>
+        </div>
+        <div class="playlist-panel">
+          <div class="playlist-heading"><div><p class="eyebrow">PICK YOUR MOOD</p><h2>今天想聽哪一種？</h2></div><span class="track-count" id="trackCount">00 TRACKS</span></div>
+          <div class="mood-tabs" role="group" aria-label="音樂分類">
+            <button class="mood-tab active" data-filter="all">全部</button>
+            <button class="mood-tab" data-filter="calm">放鬆</button>
+            <button class="mood-tab" data-filter="focus">專注</button>
+            <button class="mood-tab" data-filter="kpop">韓文歌曲</button>
+            <button class="mood-tab" data-filter="jpop">日文歌曲</button>
+          </div>
+          <div id="trackList" class="track-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <footer class="site-footer">
+    <div class="shell footer-bottom"><span>© 2026 疫起放鬆 All Rights Reserved.</span></div>
+  </footer>
+  <script src="tracks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

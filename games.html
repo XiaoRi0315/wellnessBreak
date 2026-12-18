@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#00205C">
+  <title>防疫任務遊戲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="site-header">
+    <div class="shell nav-wrap">
+      <a class="brand" href="index.html" aria-label="疫起放鬆首頁">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>疫起<span class="brand-light">放鬆</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="開啟導覽選單"><span></span><span></span></button>
+      <nav id="mainNav" class="main-nav" aria-label="主要導覽">
+        <a href="music.html">音樂補給站</a>
+        <a href="video.html">短片放映室</a>
+        <a href="games.html" aria-current="page">防疫任務遊戲</a>
+        <a href="laugh.html">今日笑一笑</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="page active" aria-labelledby="gamesTitle">
+      <div class="page-intro">
+        <p class="eyebrow">PLAY / HEALTHY HABITS</p><h1 id="gamesTitle">防疫任務遊戲</h1>
+        <p>透過遊戲熟悉傳染病相關知識 d(d＇∀＇)</p>
+      </div>
+      <div class="game-switcher" role="group" aria-label="選擇遊戲">
+        <button class="game-switch active" data-game="season">任務 01 四季防疫行事曆</button>
+        <button class="game-switch" data-game="triage">任務 02 急診分流站</button>
+        <button class="game-switch" data-game="ebola">任務 03 切斷傳播鏈</button>
+      </div>
+
+      <!-- 任務 01：四季防疫行事曆 -->
+      <div id="seasonGame" class="game-board">
+        <div class="game-side">
+          <span class="game-number">MISSION / 01</span>
+          <div class="game-illustration hand-illustration" aria-hidden="true"><span>春</span><span>夏</span><span>秋</span><span>冬</span></div>
+          <h2>四季防疫行事曆</h2>
+          <p>不同季節有各自活躍的傳染病。點選卡片並分配到最容易流行的時段（若是全年皆可能流行，請選「全年」）。</p>
+          <div class="game-progress"><span id="seasonProgress">已完成 0 / 6 張</span><span class="progress-track"><i id="seasonProgressBar"></i></span></div>
+        </div>
+        <div class="game-main">
+          <div class="game-main-head">
+            <div><p class="eyebrow">SEASONAL RISK</p><h3 id="seasonCardTitle">載入中...</h3></div>
+            <button class="reset-btn" id="resetSeason">重新開始 ↻</button>
+          </div>
+          <p id="seasonCardDesc" class="game-clue"></p>
+          <div id="seasonOptions" class="season-grid"></div>
+          <div id="seasonFeedback" class="answer-panel" aria-live="polite">選擇這項傳染病或病媒最容易流行的時段。</div>
+          <button id="nextSeason" class="btn btn-primary game-submit hidden">下一張卡片 <span>→</span></button>
+        </div>
+      </div>
+
+      <!-- 任務 02：急診分流站 -->
+      <div id="triageGame" class="game-board hidden">
+        <div class="game-side">
+          <span class="game-number">MISSION / 02</span>
+          <div class="game-illustration match-illustration" aria-hidden="true"><span>＋</span><span>✓</span></div>
+          <h2>急診分流站</h2>
+          <p>感冒和流感症狀很像，但風險差很多！根據每位病人的自述，判斷他們最適合的處理方式。</p>
+          <div class="game-progress"><span id="triageProgress">第 1 / 5 位・判斷正確 0 位</span><span class="progress-track"><i id="triageProgressBar"></i></span></div>
+        </div>
+        <div class="game-main">
+          <div class="game-main-head">
+            <div><p class="eyebrow">CLINIC TRIAGE</p><h3 id="triageTitle">載入中...</h3></div>
+            <button class="reset-btn" id="resetTriage">重新開始 ↻</button>
+          </div>
+          <p id="triageScenario" class="game-clue"></p>
+          <div id="triageOptions" class="quiz-options"></div>
+          <div id="triageFeedback" class="answer-panel" aria-live="polite">請協助這位病人進行初步分流判斷。</div>
+          <button id="nextTriage" class="btn btn-primary game-submit hidden">下一位病人 <span>→</span></button>
+        </div>
+      </div>
+
+      <!-- 任務 03：切斷傳播鏈 -->
+      <div id="ebolaGame" class="game-board hidden">
+        <div class="game-side">
+          <span class="game-number">MISSION / 03</span>
+          <div class="game-illustration outbreak-illustration" aria-hidden="true"><span>!</span><span>◎</span></div>
+          <h2>切斷傳播鏈</h2>
+          <p>西非三國交界出現不明出血熱病例。面對文化習俗、跨國移動與民眾信任危機，選出最能阻斷傳播的策略。</p>
+          <div class="game-progress"><span id="ebolaProgress">回合 1 / 4・防線穩定度 100</span><span class="progress-track"><i id="ebolaProgressBar" style="width:100%"></i></span></div>
+        </div>
+        <div class="game-main">
+          <div class="game-main-head">
+            <div><p class="eyebrow">STOP THE CHAIN</p><h3 id="ebolaTitle">載入中...</h3></div>
+            <button class="reset-btn" id="resetEbola">重新開始 ↻</button>
+          </div>
+          <div class="ebola-nodes" id="ebolaNodes" aria-label="三國交界疫情狀態">
+            <span class="node-badge" data-node="guinea">幾內亞</span>
+            <span class="node-line" aria-hidden="true"></span>
+            <span class="node-badge" data-node="liberia">賴比瑞亞</span>
+            <span class="node-line" aria-hidden="true"></span>
+            <span class="node-badge" data-node="sierra">獅子山</span>
+          </div>
+          <p id="ebolaScenario" class="game-clue"></p>
+          <div id="ebolaOptions" class="quiz-options"></div>
+          <div id="ebolaFeedback" class="answer-panel" aria-live="polite">選擇你的公衛介入策略，守住三國防線。</div>
+          <button id="nextEbola" class="btn btn-primary game-submit hidden">下一個事件 <span>→</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <footer class="site-footer">
+    <div class="shell footer-bottom"><span>© 2026 疫起放鬆 All Rights Reserved.</span></div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
